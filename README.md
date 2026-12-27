@@ -32,15 +32,18 @@ All changes are made in `index.html`, except for the colour in `styles.css`.
 
 | What to change | Where to find it |
 | --- | --- |
-| Page title and meta description | The `<title>` and `<meta name="description">` tags in the `<head>` |
+| Name in the page title and meta description | The `<title>` and `<meta name="description">` tags in the `<head>` (both currently say "Alex Sample") |
+| Name in the header | The `brand` link at the top of the `<header>` (currently "Alex Sample") |
 | Sample note | The `sample-note` paragraph near the top of `<main>` |
-| Name, job title and intro | The `#about` section (`<h1>`, `job-title` and `intro`) |
+| Name, job title and intro | The `#about` section (`<h1>`, `job-title` and `intro`). The intro also uses the first name "Alex" |
+| Name in the contact text | The first sentence of the `#contact` section, which says "Alex is happy to hear from you" |
+| Footer sample text | The `<footer>` at the bottom of the page, which says that the content is sample content |
 | Skills and groups | The `#skills` section: each `<div class="card">` holds a group name in `<h3>` and its items in `<li>` tags |
 | Projects: name, description, technologies and link | The `#projects` section: each `<article class="card project">` |
 | Project links | The `href` of each `project-link` link (currently `https://example.com/`) |
 | Contact text, email and profile links | The `#contact` section: the paragraph, the `mailto:` link and the GitHub and LinkedIn links (currently `https://example.com/`) |
 | Menu labels | The `<nav>` in the `<header>` |
-| Accent colour | The `--accent` value at the top of `styles.css`, which also sets the soft tint used for the skill tags |
+| Accent colour | The `--accent` value at the top of `styles.css`. The soft tint for the skill tags is calculated from it, so it changes too |
 
 The email address is `alex.sample@example.com`. It is an example address that reaches nobody. The profile and project links go to `https://example.com/`, a neutral example website. Replace them with your own addresses when you adapt the page.
 

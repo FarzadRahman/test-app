@@ -1,7 +1,7 @@
-/* Replace: the accent colour. It is used for links, the menu, tags and focus outlines. */
+/* Replace: the accent colour. It is used for links, the menu, the job title, the sample note border and focus outlines. The soft tint for skill tags is derived from it, so changing --accent updates the tags too. */
 :root {
   --accent: #0a5c45;
-  --accent-soft: #e3f1ec;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, white);
   --text: #1d2530;
   --muted: #4a5563;
   --bg: #f7f8fa;
