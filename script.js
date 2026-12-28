@@ -78,3 +78,41 @@
     }
   });
 })();
+
+// Theme button in the header: switches between the light and the dark look.
+// A remembered dark look is restored by the inline script in the <head> of index.html.
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'alex-sample-portfolio-theme';
+
+  var button = document.getElementById('theme-toggle');
+  if (!button) {
+    return;
+  }
+
+  var root = document.documentElement;
+
+  function isDark() {
+    return root.getAttribute('data-theme') === 'dark';
+  }
+
+  // The label names the look that the next press gives.
+  function showLabel() {
+    button.textContent = isDark() ? 'Light mode' : 'Dark mode';
+  }
+
+  button.addEventListener('click', function () {
+    var theme = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', theme);
+    showLabel();
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch (error) {
+      // Saving is not allowed: the switch still works for this visit.
+    }
+  });
+
+  showLabel();
+  button.hidden = false;
+})();

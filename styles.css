@@ -1,7 +1,7 @@
-/* Replace: the accent colour. It is used for links, the menu, the job title, the sample note border and focus outlines. The soft tint for skill tags is derived from it, so changing --accent updates the tags too. */
+/* Replace: the accent colour. It is used for links, the menu, the job title, the buttons, the sample note border and focus outlines. The dark look has its own --accent in the block below. The soft tint for skill tags is derived from it, so changing --accent updates the tags too. */
 :root {
   --accent: #0a5c45;
-  --accent-soft: color-mix(in srgb, var(--accent) 12%, white);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--card));
   --text: #1d2530;
   --muted: #4a5563;
   --bg: #f7f8fa;
@@ -12,6 +12,19 @@
   --max-width: 64rem;
   --measure: 65ch;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Dark look: the same variables with dark values. The light values above are not affected. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #6fd3b0;
+  --text: #e6e9ee;
+  --muted: #b0b9c6;
+  --bg: #12161c;
+  --card: #1b2129;
+  --border: #333c49;
+  --note-bg: #3a2f0f;
+  --note-text: #ffe7a3;
 }
 
 *,
@@ -84,7 +97,8 @@ a:hover {
 
 /* Visible keyboard focus on every interactive element. */
 a:focus-visible,
-.copy-button:focus-visible {
+.copy-button:focus-visible,
+.theme-toggle:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
@@ -115,11 +129,12 @@ a:focus-visible,
   border-bottom: 1px solid var(--border);
 }
 
+/* Phones: name and theme button on the first row, menu below. */
 .header-inner {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
   padding-top: 0.9rem;
   padding-bottom: 0.9rem;
 }
@@ -129,6 +144,11 @@ a:focus-visible,
   font-size: 1.05rem;
   color: var(--text);
   text-decoration: none;
+  margin-right: auto;
+}
+
+.header-inner nav {
+  flex-basis: 100%;
 }
 
 .nav-list {
@@ -260,8 +280,9 @@ a:focus-visible,
   overflow-wrap: anywhere;
 }
 
-/* No display rule here: it would override the button's hidden attribute. */
-.copy-button {
+/* No display rule here: it would override the buttons' hidden attribute. */
+.copy-button,
+.theme-toggle {
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
@@ -275,8 +296,15 @@ a:focus-visible,
   cursor: pointer;
 }
 
-.copy-button:hover {
+.copy-button:hover,
+.theme-toggle:hover {
   background: var(--accent-soft);
+}
+
+.theme-toggle {
+  font-size: 0.85rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.7rem;
 }
 
 .copy-status {
@@ -305,11 +333,8 @@ a:focus-visible,
     font-size: 2.75rem;
   }
 
-  .header-inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
+  .header-inner nav {
+    flex-basis: auto;
   }
 
   .skill-groups {
