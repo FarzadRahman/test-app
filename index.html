@@ -7,6 +7,7 @@
   <title>Alex Sample, Fullstack Developer (Demo Portfolio)</title>
   <meta name="description" content="Demo portfolio page for a fictional fullstack developer, Alex Sample. Sample content for demonstration purposes.">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -116,7 +117,11 @@
       <h2 id="contact-title">Contact</h2>
       <p>Get in touch by email or through the profiles below. Alex is happy to hear from you.</p>
       <ul class="contact-list">
-        <li><a href="mailto:alex.sample@example.com">Email: alex.sample@example.com</a></li>
+        <li>
+          <a id="contact-email" href="mailto:hello@example.com">Email: hello@example.com</a>
+          <button type="button" class="copy-button" id="copy-email" hidden>Copy email</button>
+          <span class="copy-status" id="copy-status" role="status"></span>
+        </li>
         <li><a href="https://example.com/">GitHub (placeholder)</a></li>
         <li><a href="https://example.com/">LinkedIn (placeholder)</a></li>
       </ul>
