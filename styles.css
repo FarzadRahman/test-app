@@ -83,7 +83,8 @@ a:hover {
 }
 
 /* Visible keyboard focus on every interactive element. */
-a:focus-visible {
+a:focus-visible,
+.copy-button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
@@ -247,7 +248,40 @@ a:focus-visible {
   gap: 0.5rem;
 }
 
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
 .contact-list a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* No display rule here: it would override the button's hidden attribute. */
+.copy-button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  color: var(--accent);
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background: var(--accent-soft);
+}
+
+.copy-status {
+  flex: 1 1 auto;
+  min-width: 0;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
